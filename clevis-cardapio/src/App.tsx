@@ -30,12 +30,6 @@ export const App: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
-  // Disparo do evento PageView usando o script nativo que já está no index.html
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.fbq) {
-      window.fbq('track', 'PageView');
-    }
-  }, []);
 
   useEffect(() => {
     const loadData = async () => {

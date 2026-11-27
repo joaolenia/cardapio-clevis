@@ -11,11 +11,11 @@ interface CartSidebarProps {
 const NEIGHBORHOODS = [
   { id: '', name: 'Selecione seu Bairro...', fee: 0 },
   { id: 'centro', name: 'Centro', fee: 4.00 },
-  { id: 'bairro1', name: 'Bairro São Jorge', fee: 5.00 },
-  { id: 'bairro1', name: 'Bairro Cecília Otto', fee: 5.00 },
-  { id: 'bairro2', name: 'Bairro São José ', fee: 7.00 },
-  { id: 'bairro2', name: 'Populares ', fee: 10.00 },
-  { id: 'bairro4', name: 'Informar no Chat (Preço a combinar)', fee: 0.00 },
+  { id: 'sao-jorge', name: 'Bairro São Jorge', fee: 5.00 },
+  { id: 'cecilia-otto', name: 'Bairro Cecília Otto', fee: 5.00 },
+  { id: 'sao-jose', name: 'Bairro São José', fee: 7.00 },
+  { id: 'populares', name: 'Populares', fee: 10.00 },
+  { id: 'combinar', name: 'Informar no Chat (Preço a combinar)', fee: 0.00 },
 ];
 
 export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => {
@@ -184,6 +184,16 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({ isOpen, onClose }) => 
       `--------------------------------\n` +
       `${paymentText}`
     );
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'Purchase', {
+        value: Number(finalTotal.toFixed(2)),
+        currency: 'BRL',
+        content_type: 'product',
+        num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
+      });
+    }
+
+
 
     window.open(`https://wa.me/5542998748652?text=${message}`, '_blank');
 
